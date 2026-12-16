@@ -23,7 +23,7 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
 5. The visitor lands on `/thank-you`, which:
    - shows a summary of the request;
    - offers a WhatsApp button with the request prefilled;
-   - sends the Google Ads conversion, once `SITE.adsLeadLabel` is filled in.
+   - sends the Google Ads conversion, "Buggy LP – Lead Form" (`SITE.adsLeadLabel`), once per lead, valued at the estimate.
 
 ## Settings
 
@@ -31,7 +31,7 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
 |---|---|
 | Cloudflare Pages → Settings → Variables and Secrets | `GHL_API_TOKEN` (Secret): the GHL private integration token for this form. Scopes: View/Edit Contacts and View/Edit Opportunities. |
 | `wrangler.toml` | `GHL_LOCATION_ID`, `GHL_PIPELINE_ID` / `GHL_STAGE_ID` (empty both to skip opportunities), `ALLOWED_ORIGINS`. |
-| `lib/site.ts` → `adsLeadLabel` | Label of the Google Ads conversion action "Buggy LP – Lead Form" (account AW-787388788). Empty = no conversion is sent. |
+| `lib/site.ts` → `adsLeadLabel` | `5nImCJjggM4dEPSyuvcC`: Google Ads conversion action "Buggy LP – Lead Form" (account AW-787388788). Empty = no conversion is sent. |
 | `lib/site.ts` → `adsClickLabel` | Optional secondary conversion for WhatsApp / call clicks. |
 | `lib/site.ts` → `googleRating` | Your real Google score and review count. Leave `null` until you have the exact numbers. |
 | `lib/site.ts` → `gtmId` | Optional GTM container. Empty = only the Google Ads tag loads. Don't reuse the Maverick container. |

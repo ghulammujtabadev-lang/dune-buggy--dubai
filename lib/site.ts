@@ -14,10 +14,10 @@ export const SITE = {
   // Do NOT reuse the Maverick Safari container here.
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "",
   currency: "AED",
-  // Google Ads (same account as Maverick Safari). Create the conversion action "Buggy LP – Lead Form"
-  // and paste its label here; while empty, no conversion is sent.
+  // Google Ads (same account as Maverick Safari). adsLeadLabel = conversion action "Buggy LP – Lead Form",
+  // fired once per lead on the thank-you page with the price estimate as value (empty = no conversion is sent).
   adsId: "AW-787388788",
-  adsLeadLabel: "",
+  adsLeadLabel: "5nImCJjggM4dEPSyuvcC",
   // Optional secondary conversion "Buggy LP – WhatsApp / Call Click". Paste its label to switch it on.
   adsClickLabel: "",
   // Your real Google rating, shown in the hero and reviews section when filled in, e.g.

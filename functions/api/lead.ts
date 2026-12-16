@@ -83,7 +83,7 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
   const origin = request.headers.get("Origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const host = new URL(request.url).origin;
-  const isPreview = /^https:\/\/[a-z0-9-]+\.buggy-landing\.pages\.dev$/.test(origin);
+  const isPreview = /^https:\/\/[a-z0-9-]+\.dune-buggy-dubai\.pages\.dev$/.test(origin);
   if (origin && origin !== host && !allowed.includes(origin) && !isPreview) {
     return json({ ok: false, error: "Forbidden" }, 403);
   }

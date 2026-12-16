@@ -1,7 +1,7 @@
 # Cloudflare Pages config. Non-secret settings live here (version-controlled).
 # The only secret, GHL_API_TOKEN, is added in the Cloudflare dashboard:
 # Pages project -> Settings -> Variables and Secrets -> Add -> Type: Secret.
-name = "buggy-landing"
+name = "dune-buggy-dubai"
 pages_build_output_dir = "out"
 compatibility_date = "2025-09-01"
 
@@ -11,4 +11,4 @@ GHL_LOCATION_ID = "cp6Z02inGKSRvMMNdWrO"
 # "Buggy & Quad Leads" pipeline -> "New Lead" stage. Leave both empty to save leads as contacts + notes only.
 GHL_PIPELINE_ID = "0NnatwzuGp3c5ZaR34Uu"
 GHL_STAGE_ID = "3aa3a96f-9087-42d9-a313-ed27230822c0"
-ALLOWED_ORIGINS = "https://book.bestdunesbuggydubai.com,https://buggy-landing.pages.dev"
+ALLOWED_ORIGINS = "https://book.bestdunesbuggydubai.com,https://dune-buggy-dubai.pages.dev"

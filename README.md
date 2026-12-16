@@ -50,7 +50,7 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
    - Framework preset: Next.js (Static HTML Export).
    - Build command: `npm run build`. Output directory: `out`.
 2. Add the `GHL_API_TOKEN` secret (Production and Preview).
-3. Custom domain: `book.bestdunesbuggydubai.com`. In DNS, add a CNAME `book` → `<project>.pages.dev`.
+3. Custom domain: `book.bestdunesbuggydubai.com`. In DNS, add a CNAME `book` → `dune-buggy-dubai.pages.dev`.
 
 ## Develop
 

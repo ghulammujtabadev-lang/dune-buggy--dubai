@@ -1,0 +1,14 @@
+# Cloudflare Pages config. Non-secret settings live here (version-controlled).
+# The only secret, GHL_API_TOKEN, is added in the Cloudflare dashboard:
+# Pages project -> Settings -> Variables and Secrets -> Add -> Type: Secret.
+name = "buggy-landing"
+pages_build_output_dir = "out"
+compatibility_date = "2025-09-01"
+
+[vars]
+# Same GHL location (sub-account) as Maverick Safari.
+GHL_LOCATION_ID = "cp6Z02inGKSRvMMNdWrO"
+# Optional: a "Buggy & Quad Leads" pipeline. While these are empty, leads are saved as contacts + notes only.
+GHL_PIPELINE_ID = ""
+GHL_STAGE_ID = ""
+ALLOWED_ORIGINS = "https://book.bestdunesbuggydubai.com,https://buggy-landing.pages.dev"

@@ -17,7 +17,9 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
    - **No automations.** The Maverick workflows run on `new-enquiry` and other safari tags, and this page never adds them.
    - In GHL, filter Contacts by the tag `bdb-lead` to see every buggy lead.
 3. A note with the full request (ride, date, time of day, vehicles, riders, pickup, reply method, estimate).
-4. Optional: an opportunity, only when `GHL_PIPELINE_ID` and `GHL_STAGE_ID` are set in `wrangler.toml`.
+4. An opportunity in the **"Buggy & Quad Leads"** pipeline, stage "New Lead", valued at the estimate (set in `wrangler.toml`).
+   - Stages: New Lead → Quoted on WhatsApp → Booking Confirmed → Ride Completed. Use GHL's Won/Lost status for the outcome.
+   - If the contact already has an open buggy opportunity, it is updated instead of duplicated.
 5. The visitor lands on `/thank-you`, which:
    - shows a summary of the request;
    - offers a WhatsApp button with the request prefilled;
@@ -27,8 +29,8 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
 
 | Where | What |
 |---|---|
-| Cloudflare Pages → Settings → Variables and Secrets | `GHL_API_TOKEN` (Secret): the GHL private integration token for this form. Scopes: View/Edit Contacts, and View/Edit Opportunities if you use a pipeline. |
-| `wrangler.toml` | `GHL_LOCATION_ID`, optional `GHL_PIPELINE_ID` / `GHL_STAGE_ID`, `ALLOWED_ORIGINS`. |
+| Cloudflare Pages → Settings → Variables and Secrets | `GHL_API_TOKEN` (Secret): the GHL private integration token for this form. Scopes: View/Edit Contacts and View/Edit Opportunities. |
+| `wrangler.toml` | `GHL_LOCATION_ID`, `GHL_PIPELINE_ID` / `GHL_STAGE_ID` (empty both to skip opportunities), `ALLOWED_ORIGINS`. |
 | `lib/site.ts` → `adsLeadLabel` | Label of the Google Ads conversion action "Buggy LP – Lead Form" (account AW-787388788). Empty = no conversion is sent. |
 | `lib/site.ts` → `adsClickLabel` | Optional secondary conversion for WhatsApp / call clicks. |
 | `lib/site.ts` → `googleRating` | Your real Google score and review count. Leave `null` until you have the exact numbers. |

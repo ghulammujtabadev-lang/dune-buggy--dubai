@@ -8,7 +8,7 @@ compatibility_date = "2025-09-01"
 [vars]
 # Same GHL location (sub-account) as Maverick Safari.
 GHL_LOCATION_ID = "cp6Z02inGKSRvMMNdWrO"
-# Optional: a "Buggy & Quad Leads" pipeline. While these are empty, leads are saved as contacts + notes only.
-GHL_PIPELINE_ID = ""
-GHL_STAGE_ID = ""
+# "Buggy & Quad Leads" pipeline -> "New Lead" stage. Leave both empty to save leads as contacts + notes only.
+GHL_PIPELINE_ID = "0NnatwzuGp3c5ZaR34Uu"
+GHL_STAGE_ID = "3aa3a96f-9087-42d9-a313-ed27230822c0"
 ALLOWED_ORIGINS = "https://book.bestdunesbuggydubai.com,https://buggy-landing.pages.dev"

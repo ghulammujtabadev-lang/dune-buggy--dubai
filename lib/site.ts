@@ -214,7 +214,7 @@ export const GUEST_PHOTOS: { img: string; alt: string }[] = [
 
 // Ad-group message match: /?pkg=<id> swaps the headline and preselects the package.
 export const HEADLINES: Record<string, { pre: string; hl: string; post?: string }> = {
-  default: { pre: "Dune Buggy & Quad Bike Dubai: ride the ", hl: "red dunes" },
+  default: { pre: "Best Dune Buggy & Quad Bike Dubai: ride the ", hl: "red dunes" },
   "canam-x3-2": { pre: "Can-Am Maverick X3 Turbo Dubai: ", hl: "full turbo power" },
   "canam-x3-4": { pre: "Can-Am X3 Turbo 4-Seater Dubai: ", hl: "bring the group" },
   "polaris-4": { pre: "Polaris RZR 4-Seater Dubai: ", hl: "one buggy, four friends" },

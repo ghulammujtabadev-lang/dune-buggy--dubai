@@ -9,7 +9,10 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
 
 ## What happens when someone sends the form
 
-1. The contact is created (or updated) in the GHL location shared with Maverick Safari (`cp6Z02inGKSRvMMNdWrO`).
+1. A new contact is created in the GHL location shared with Maverick Safari (`cp6Z02inGKSRvMMNdWrO`).
+   - If the phone or email already belongs to a contact (often a safari guest), that contact's fields are **not changed**:
+     the safari conversion upload uses its Google click ID, and the safari workflows use its tour fields.
+     The buggy request goes only into the tags, the note and the buggy deal.
    - Source: "Buggy Landing Page" or "Google Ads - Buggy Landing Page".
    - It carries the Google click ID, UTMs and landing page (custom fields and GHL attribution).
    - Ride → `tour_type`, date → `tour_date`, time of day → `pickup_time`, pickup → `pickup_location`, and `your_website` = bestdunesbuggydubai.com.

@@ -174,12 +174,16 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
     sessionSource: gclid || gbraid || wbraid ? "Paid Search" : fbclid ? "Paid Social" : str(a.utm_source) ? "Other Campaigns" : "Direct traffic",
   }).filter(([, v]) => v));
 
-  let c = await ghl(env, "/contacts/", { ...contactBody, attributionSource });
+  const c = await ghl(env, "/contacts/", { ...contactBody, attributionSource });
   let contactId: string | undefined = c.data?.contact?.id;
+  let existing = false;
   if (!contactId && c.data?.meta?.contactId) {
-    // Already exists (matched on phone/email): update it; tags/attribution of the original visit are kept.
-    c = await ghl(env, "/contacts/upsert", contactBody);
-    contactId = c.data?.contact?.id || c.data?.meta?.contactId;
+    // Already exists (matched on phone/email), usually a Maverick Safari contact in this shared location.
+    // Leave its fields untouched: the safari side relies on them (the Google click ID feeds the safari
+    // offline-conversion upload; tour type/date/pickup feed the safari workflows). The buggy request is
+    // recorded only as bdb-* tags, the note and the buggy opportunity below.
+    contactId = c.data.meta.contactId;
+    existing = true;
   }
   if (!contactId) {
     console.error("GHL contact failed", c.status, JSON.stringify(c.data).slice(0, 500));
@@ -220,7 +224,8 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
 
   // 3) Note with the full request, for the team
   const note = [
-    `New buggy / quad request from ${SITE_DOMAIN} (lead ${leadId})`,
+    `New buggy / quad request from ${SITE_DOMAIN} (lead ${leadId})${existing ? " – existing contact, fields not changed" : ""}`,
+    ...(existing ? [`Name given: ${name} · Phone: ${phone}${email ? ` · Email: ${email}` : ""}`] : []),
     `Ride: ${pkg.name}${pkg.price ? ` (AED ${pkg.price} per vehicle)` : ""}`,
     `Date: ${date} · ${slot}`,
     `Vehicles: ${vehicles} · Riders: ${riders}`,

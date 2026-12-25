@@ -5,7 +5,7 @@ A two-step form sends each request to GoHighLevel, and a WhatsApp button and tha
 
 - **Stack:** Next.js static export on Cloudflare Pages, plus one Pages Function (`functions/api/lead.ts`) for the form.
 - **Content and prices:** `lib/site.ts`. Keep the `PACKAGES` prices in `functions/api/lead.ts` in sync.
-- **WhatsApp / calls:** +971 50 942 7201 (`SITE.whatsapp`, `SITE.phone`).
+- **WhatsApp / calls:** +971 52 508 1450 (`SITE.whatsapp`, `SITE.phone`).
 
 ## What happens when someone sends the form
 

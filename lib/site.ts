@@ -7,9 +7,9 @@ export const SITE = {
   brand: "Best Dunes Buggy Dubai",
   domain: "bestdunesbuggydubai.com",
   mainSite: "https://bestdunesbuggydubai.com",
-  whatsapp: "971509427201", // digits only, used for wa.me links
-  whatsappDisplay: "+971 50 942 7201",
-  phone: "971509427201", // digits only, used for tel: links (calls)
+  whatsapp: "971525081450", // digits only, used for wa.me links
+  whatsappDisplay: "+971 52 508 1450",
+  phone: "971525081450", // digits only, used for tel: links (calls)
   // Optional Google Tag Manager container. Leave empty: the page then loads only the Google Ads tag (gtag.js).
   // Do NOT reuse the Maverick Safari container here.
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "",

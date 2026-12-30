@@ -86,7 +86,7 @@ export default function Home() {
             <div className="sec-head">
               <p className="kicker">Dune buggy &amp; quad bike Dubai prices</p>
               <h2>Choose your ride</h2>
-              <p>Prices are per vehicle for 1 hour, unless stated. What you see is what you pay.</p>
+              <p>Prices are per vehicle: 45 minutes for buggies, 1 hour for quads and dirt bikes. What you see is what you pay.</p>
             </div>
             <div className="pkgs">
               {PACKAGES.map((p) => (
